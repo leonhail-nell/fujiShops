@@ -1,0 +1,87 @@
+# fujiShops local dev — `docker compose up -d` brings up the whole backend stack.
+# The web app (apps/web) runs on the host via `pnpm --filter @fujishops/web dev`.
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: fuji-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./apps/api:/var/www/html:cached
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks: [fuji]
+
+  php:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: fuji-php
+    working_dir: /var/www/html
+    volumes:
+      - ./apps/api:/var/www/html:cached
+    environment:
+      PHP_IDE_CONFIG: "serverName=fujishops"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [fuji]
+
+  mysql:
+    image: mysql:8.0
+    container_name: fuji-mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fujishops
+      MYSQL_USER: fujishops
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [fuji]
+
+  redis:
+    image: redis:7-alpine
+    container_name: fuji-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks: [fuji]
+
+  # Optional: a queue worker for Laravel Horizon. Bring up with:
+  #   docker compose up -d worker
+  worker:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: fuji-worker
+    working_dir: /var/www/html
+    command: php artisan queue:work --tries=3 --timeout=90
+    volumes:
+      - ./apps/api:/var/www/html:cached
+    depends_on:
+      - php
+      - redis
+    profiles: [worker]
+    networks: [fuji]
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  fuji:
+    driver: bridge

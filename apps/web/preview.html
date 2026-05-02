@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fujiShops — Static Design Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #b8202e;
+        --primary-dark: #7e1019;
+        --secondary: #1f2937;
+        --bg: #faf7f1;
+        --paper: #ffffff;
+        --ink: #1a1a1a;
+        --muted: #5a5a5a;
+        --line: rgba(0, 0, 0, 0.08);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .header {
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: saturate(180%) blur(8px);
+        background: rgba(250, 247, 241, 0.85);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex; align-items: center; gap: 24px;
+        height: 72px;
+      }
+      .logo {
+        font-family: var(--serif); color: var(--primary);
+        font-weight: 700; font-size: 26px; letter-spacing: -0.02em;
+      }
+      .nav-links { display: flex; gap: 24px; flex-grow: 1; margin-left: 32px; }
+      .nav-links a {
+        font-size: 14px; font-weight: 500; padding: 8px 0;
+        transition: color 200ms;
+      }
+      .nav-links a:hover { color: var(--primary); }
+      .nav-actions { display: flex; align-items: center; gap: 8px; }
+      .icon-btn {
+        background: transparent; border: 0; cursor: pointer;
+        width: 40px; height: 40px; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        position: relative; color: var(--ink);
+      }
+      .icon-btn:hover { background: rgba(0,0,0,0.04); }
+      .icon-btn .badge {
+        position: absolute; top: 4px; right: 4px;
+        background: var(--primary); color: white;
+        font-size: 11px; font-weight: 600;
+        padding: 0 6px; height: 18px;
+        border-radius: 9px; line-height: 18px;
+      }
+
+      .hero { padding: 80px 0; }
+      .hero-grid {
+        display: grid; gap: 48px;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+      }
+      .overline {
+        color: var(--primary); font-weight: 600;
+        letter-spacing: 0.18em; font-size: 12px; text-transform: uppercase;
+      }
+      .hero h1 {
+        font-family: var(--serif); font-size: 64px; line-height: 1.05;
+        letter-spacing: -0.02em; margin: 12px 0 16px;
+      }
+      .hero p { color: var(--muted); max-width: 480px; margin: 0 0 24px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 24px; border-radius: 10px;
+        font-family: var(--sans); font-size: 15px; font-weight: 600;
+        cursor: pointer; border: 1px solid transparent;
+        transition: transform 150ms, box-shadow 200ms, background 150ms;
+      }
+      .btn-primary { background: var(--primary); color: #fff8ec; }
+      .btn-primary:hover { box-shadow: 0 6px 18px rgba(184,32,46,0.22); }
+      .btn-outline { background: transparent; border-color: var(--secondary); color: var(--secondary); }
+      .btn-outline:hover { background: rgba(0,0,0,0.04); }
+
+      .hero-images { position: relative; min-height: 460px; }
+      .hero-images .img-a {
+        position: absolute; right: 0; top: 0; width: 70%;
+        aspect-ratio: 3/4; border-radius: 10px; overflow: hidden;
+      }
+      .hero-images .img-b {
+        position: absolute; left: 0; bottom: 0; width: 55%;
+        aspect-ratio: 4/5; border-radius: 10px; overflow: hidden; z-index: 1;
+      }
+      .hero-images img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+      .section { padding-top: 80px; }
+      .section-head {
+        display: flex; justify-content: space-between;
+        align-items: baseline; margin-bottom: 24px;
+      }
+      .section-head h2 {
+        font-family: var(--serif); font-size: 36px; font-weight: 700; margin: 0;
+      }
+      .link-btn {
+        background: transparent; border: 0; cursor: pointer;
+        font-family: var(--sans); font-weight: 600; color: var(--ink);
+        font-size: 14px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 4px;
+      }
+      .link-btn:hover { color: var(--primary); }
+
+      .grid-4 {
+        display: grid; gap: 24px;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .grid-2 {
+        display: grid; gap: 24px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-card {
+        position: relative; border-radius: 10px; overflow: hidden;
+        cursor: pointer; aspect-ratio: 4/5;
+      }
+      .category-card img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 400ms;
+      }
+      .category-card:hover img { transform: scale(1.04); }
+      .category-card .scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.45) 100%);
+      }
+      .category-card .label {
+        position: absolute; left: 16px; bottom: 16px; color: #fff;
+      }
+      .category-card .label h3 { font-size: 18px; font-weight: 600; margin: 0; }
+      .category-card .label span { font-size: 12px; opacity: 0.85; }
+
+      .card {
+        display: flex; flex-direction: column;
+        background: var(--paper);
+        border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden;
+        transition: transform 200ms, box-shadow 200ms, border-color 200ms;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        border-color: rgba(184,32,46,0.18);
+      }
+      .card-img { aspect-ratio: 1/1; position: relative; }
+      .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .badge-pill {
+        position: absolute; top: 12px; left: 12px;
+        background: var(--primary); color: #fff8ec;
+        font-size: 12px; font-weight: 600;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .badge-light {
+        position: absolute; top: 12px; left: 12px;
+        background: rgba(255,255,255,0.92); color: #333;
+        font-size: 12px; font-weight: 600;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .badge-sale {
+        position: absolute; top: 12px; right: 12px;
+        background: var(--primary); color: #fff8ec;
+        font-size: 12px; font-weight: 700;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+      .card-name { font-weight: 600; font-size: 15px; line-height: 1.3; }
+      .card-desc {
+        color: var(--muted); font-size: 14px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card-meta { color: var(--muted); font-size: 12px; }
+      .stars { color: #f4a800; font-size: 14px; letter-spacing: 1px; }
+      .price-row { display: flex; gap: 8px; align-items: baseline; margin-top: auto; }
+      .price { color: var(--primary); font-weight: 700; font-size: 18px; }
+      .price-strike { color: var(--muted); text-decoration: line-through; font-size: 14px; }
+
+      .footer {
+        margin-top: 80px; background: var(--secondary); color: #fff; padding: 56px 0 24px;
+      }
+      .footer-grid {
+        display: grid; gap: 40px;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+      .footer h4 {
+        font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+        color: rgba(255,255,255,0.85); font-weight: 600; margin: 0 0 12px;
+      }
+      .footer p, .footer a {
+        color: rgba(255,255,255,0.7); font-size: 14px;
+      }
+      .footer a:hover { color: white; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; }
+      .footer-bottom {
+        margin-top: 32px; padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.12);
+        display: flex; justify-content: space-between;
+        font-size: 13px; color: rgba(255,255,255,0.5);
+      }
+      .footer-bottom .meta-links { display: flex; gap: 16px; }
+
+      .banner {
+        background: rgba(184,32,46,0.06);
+        border: 1px solid rgba(184,32,46,0.18);
+        color: var(--primary-dark);
+        padding: 14px 18px; border-radius: 10px;
+        margin: 24px 0 0; text-align: center; font-size: 14px;
+      }
+      .banner b { color: var(--primary); }
+      @media (max-width: 900px) {
+        .hero { padding: 48px 0; }
+        .hero h1 { font-size: 40px; }
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-images { min-height: 320px; }
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <a class="logo" href="#">fujiShops</a>
+          <div class="nav-links">
+            <a href="#">Shop all</a>
+            <a href="#">Apparel</a>
+            <a href="#">Home & Living</a>
+            <a href="#">Electronics</a>
+            <a href="#">Beauty & Care</a>
+          </div>
+          <div class="nav-actions">
+            <button class="icon-btn" aria-label="Sign in">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+            </button>
+            <button class="icon-btn" aria-label="Cart">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+              <span class="badge">2</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="banner">
+        <b>Static design preview.</b> This is a single HTML page showing the visual look. The full interactive React app is in <code>src/</code> — see <code>README.md</code> to run it.
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="overline">Spring Collection 2026</span>
+            <h1>Curated goods,<br />simply shopped.</h1>
+            <p>A short list of beautifully made things from small studios and family workshops. Free shipping over $75, easy returns within 30 days.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn-primary">Shop the collection →</button>
+              <button class="btn btn-outline">New for the home</button>
+            </div>
+          </div>
+          <div class="hero-images">
+            <div class="img-a" id="hero-a"></div>
+            <div class="img-b" id="hero-b"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Shop by category</h2>
+          <button class="link-btn">All products →</button>
+        </div>
+        <div class="grid-4" id="categories"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Bestsellers</h2>
+        </div>
+        <div class="grid-4" id="bestsellers"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>New arrivals</h2>
+          <button class="link-btn">See all →</button>
+        </div>
+        <div class="grid-4" id="new-arrivals"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="color:#fff8ec;margin-bottom:8px">fujiShops</div>
+            <p>Curated goods, simply shopped. We work with small studios and family workshops to bring you objects worth keeping.</p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <div class="footer-links">
+              <a href="#">All products</a>
+              <a href="#">Apparel</a>
+              <a href="#">Home & Living</a>
+              <a href="#">Electronics</a>
+              <a href="#">Beauty & Care</a>
+            </div>
+          </div>
+          <div>
+            <h4>Account</h4>
+            <div class="footer-links">
+              <a href="#">Sign in</a>
+              <a href="#">Create account</a>
+              <a href="#">Orders</a>
+              <a href="#">Cart</a>
+            </div>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <div class="footer-links">
+              <a href="#">Shipping</a>
+              <a href="#">Returns</a>
+              <a href="#">Contact</a>
+              <a href="#">FAQ</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 fujiShops. All rights reserved.</span>
+          <span class="meta-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ---- Inline SVG placeholder generator (mirrors src/utils/placeholder.ts) ----
+      const PALETTE = {
+        crimson:  { bg:"#F8E5E5", accent:"#B8202E", ink:"#3A1212" },
+        indigo:   { bg:"#E5EAF8", accent:"#3A4FB8", ink:"#1A1F3A" },
+        forest:   { bg:"#E5F1E9", accent:"#2F7A48", ink:"#143120" },
+        amber:    { bg:"#FBF1DC", accent:"#C2820B", ink:"#3F2A07" },
+        charcoal: { bg:"#E9EAEC", accent:"#2C2F36", ink:"#11131A" },
+        sakura:   { bg:"#FBE3EB", accent:"#D45D7E", ink:"#56182A" },
+        sand:     { bg:"#F4EFE6", accent:"#9C8557", ink:"#3F341E" },
+        sky:      { bg:"#E1F1F8", accent:"#3F8FB8", ink:"#16384A" },
+      };
+
+      function escapeXml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+
+      function placeholder(opts){
+        const {width=800,height=800,label="fujiShops",color="crimson"} = opts || {};
+        const c = PALETTE[color] || PALETTE.crimson;
+        const safe = escapeXml(label);
+        const fontSize = Math.max(18, Math.min(54, Math.round(width/16)));
+        const words = safe.split(" ");
+        const lines = []; let cur = "";
+        for (const w of words) {
+          if ((cur + " " + w).trim().length > 18 && cur) { lines.push(cur); cur = w; }
+          else cur = (cur + " " + w).trim();
+        }
+        if (cur) lines.push(cur);
+        const rendered = lines.slice(0,2);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${c.bg}"/><stop offset="100%" stop-color="${c.accent}" stop-opacity="0.18"/>
+          </linearGradient></defs>
+          <rect width="${width}" height="${height}" fill="url(#g)"/>
+          <g transform="translate(${width/2} ${height*0.42})" opacity="0.9">
+            <circle cx="${width*0.18}" cy="${-height*0.06}" r="${width*0.05}" fill="${c.accent}" opacity="0.35"/>
+            <path d="M ${-width*0.32} ${height*0.18} L ${-width*0.08} ${-height*0.18} L 0 ${height*0.04} L ${width*0.1} ${-height*0.14} L ${width*0.32} ${height*0.18} Z" fill="${c.accent}" opacity="0.85"/>
+            <path d="M ${-width*0.18} ${height*0.05} L ${-width*0.08} ${-height*0.04} L 0 ${height*0.02} L ${width*0.1} ${-height*0.02} L ${width*0.16} ${height*0.05} Z" fill="#FFFFFF" opacity="0.55"/>
+          </g>
+          <g font-family="'Playfair Display', Georgia, serif" fill="${c.ink}" text-anchor="middle">
+            ${rendered.map((l,i)=>`<text x="${width/2}" y="${height*0.78 + i*(fontSize+6)}" font-size="${fontSize}" font-weight="600">${l}</text>`).join("")}
+          </g>
+          <text x="${width/2}" y="${height*0.92}" font-family="'Inter', sans-serif" font-size="${Math.round(fontSize*0.45)}" fill="${c.ink}" opacity="0.55" text-anchor="middle" letter-spacing="3">FUJISHOPS</text>
+        </svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      }
+
+      // ---- Demo data ----
+      const categories = [
+        { name: "Apparel",        color: "indigo" },
+        { name: "Home & Living",  color: "amber" },
+        { name: "Electronics",    color: "charcoal" },
+        { name: "Beauty & Care",  color: "sakura" },
+      ];
+
+      const bestsellers = [
+        { name: "Camellia Cleansing Oil", desc: "Cold-pressed camellia oil, gentle on every skin type.", price: 38, rating: 4.8, reviews: 524, color: "sakura", badge: "Bestseller" },
+        { name: "Soy Wax Candle — Hinoki", desc: "Hinoki cypress, a touch of green tea, 60-hour burn.", price: 42, rating: 4.8, reviews: 211, color: "forest", badge: "Bestseller" },
+        { name: "Everyday Crew Tee", desc: "A reliable everyday tee in heavyweight cotton.", price: 36, rating: 4.5, reviews: 318, color: "sand" },
+        { name: "Yuzu Hand Soap", desc: "Bright yuzu and bergamot in a refillable bottle.", price: 24, rating: 4.7, reviews: 287, color: "amber" },
+      ];
+
+      const newArrivals = [
+        { name: "Walnut Mechanical Keyboard", desc: "Hot-swap mechanical, walnut deck, USB-C.", price: 289, rating: 4.9, reviews: 91, color: "amber", badge: "Limited" },
+        { name: "Foldable Bluetooth Headphones", desc: "Studio-tuned drivers with 40-hour battery life.", price: 219, was: 269, rating: 4.6, reviews: 412, color: "charcoal", badge: "New" },
+        { name: "Stoneware Soup Bowl (Set of 4)", desc: "Hand-thrown stoneware with a satin reactive glaze.", price: 92, rating: 4.9, reviews: 58, color: "forest", badge: "Handmade" },
+        { name: "Block-Printed Linen Throw", desc: "Hand-blocked indigo on washed linen.", price: 168, was: 198, rating: 4.7, reviews: 33, color: "indigo" },
+      ];
+
+      function stars(rating) {
+        const full = Math.round(rating);
+        return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+      }
+
+      function renderProduct(p) {
+        return `
+          <a class="card" href="#">
+            <div class="card-img">
+              <img src="${placeholder({label: p.name, color: p.color})}" alt="${p.name}"/>
+              ${p.badge ? `<span class="${p.badge==='Bestseller' ? 'badge-pill' : 'badge-light'}">${p.badge}</span>` : ""}
+              ${p.was ? `<span class="badge-sale">Sale</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-name">${p.name}</div>
+              <div class="card-desc">${p.desc}</div>
+              <div><span class="stars">${stars(p.rating)}</span> <span class="card-meta">(${p.reviews})</span></div>
+              <div class="price-row">
+                <span class="price">$${p.price.toFixed(2)}</span>
+                ${p.was ? `<span class="price-strike">$${p.was.toFixed(2)}</span>` : ""}
+              </div>
+            </div>
+          </a>
+        `;
+      }
+
+      function renderCategory(c) {
+        return `
+          <a class="category-card" href="#">
+            <img src="${placeholder({label: c.name, color: c.color, width: 600, height: 750})}" alt="${c.name}"/>
+            <div class="scrim"></div>
+            <div class="label"><h3>${c.name}</h3><span>Shop now →</span></div>
+          </a>
+        `;
+      }
+
+      // Render
+      document.getElementById("hero-a").innerHTML =
+        `<img src="${placeholder({label: 'Selvedge Wide Trouser', color: 'indigo', width: 600, height: 800})}" alt="Selvedge Wide Trouser"/>`;
+      document.getElementById("hero-b").innerHTML =
+        `<img src="${placeholder({label: 'Cedar Bath Stool', color: 'amber', width: 500, height: 600})}" alt="Cedar Bath Stool"/>`;
+      document.getElementById("categories").innerHTML = categories.map(renderCategory).join("");
+      document.getElementById("bestsellers").innerHTML = bestsellers.map(renderProduct).join("");
+      document.getElementById("new-arrivals").innerHTML = newArrivals.map(renderProduct).join("");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "fujishops",
+  "private": true,
+  "version": "0.1.0",
+  "description": "fujiShops monorepo — Laravel 11 API + React 18 storefront",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "bun run --filter '*' build",
+    "build:web": "bun run --cwd apps/web build",
+    "lint": "bun run --filter '*' lint",
+    "type-check": "bun run --filter '*' type-check",
+    "preview": "bun run --cwd apps/web preview",
+    "api:serve": "cd apps/api && php artisan serve",
+    "api:migrate": "cd apps/api && php artisan migrate --seed",
+    "api:fresh": "cd apps/api && php artisan migrate:fresh --seed",
+    "api:tinker": "cd apps/api && php artisan tinker",
+    "api:test": "cd apps/api && php artisan test",
+    "setup": "bash apps/api/scripts/setup-mac.sh"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  }
+}
