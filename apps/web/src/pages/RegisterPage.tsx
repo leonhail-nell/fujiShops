@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { toApiError } from "@/api/client";
+import { useRegister } from "@/hooks/auth/useRegister";
 import {
   Alert,
   Box,
@@ -10,9 +11,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
-import { useRegister } from "@/hooks/auth/useRegister";
-import { toApiError } from "@/api/client";
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -41,14 +41,16 @@ export function RegisterPage() {
   const apiError = register.error ? toApiError(register.error) : null;
 
   return (
-    <Container sx={{ py: { xs: 6, md: 10 }, maxWidth: 460 }}>
+    <Container sx={{ py: { xs: 6, md: 10 }, width: 500 }}>
       <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 } }}>
-        <Typography variant="h3" sx={{ fontSize: { xs: 26, md: 32 }, mb: 1 }}>
-          Create your account
-        </Typography>
-        <Typography color="text.secondary" sx={{ mb: 3 }}>
-          Save your bag, track orders, and check out faster.
-        </Typography>
+        <Stack alignItems={"center"} justifyContent={"center"}>
+          <Typography variant="h3" sx={{ fontSize: { xs: 26, md: 32 }, mb: 1 }}>
+            Create your account
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 3 }}>
+            Save your bag, track orders, and check out faster.
+          </Typography>
+        </Stack>
 
         <Box component="form" onSubmit={submit}>
           <Stack spacing={2}>
@@ -110,7 +112,12 @@ export function RegisterPage() {
           </Stack>
         </Box>
 
-        <Typography variant="body2" textAlign="center" color="text.secondary" sx={{ mt: 3 }}>
+        <Typography
+          variant="body2"
+          textAlign="center"
+          color="text.secondary"
+          sx={{ mt: 3 }}
+        >
           Already have an account?{" "}
           <MuiLink component={RouterLink} to="/login" underline="hover">
             Sign in

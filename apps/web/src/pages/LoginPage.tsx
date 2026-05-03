@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { toApiError } from "@/api/client";
+import { useLogin } from "@/hooks/auth/useLogin";
 import {
   Alert,
   Box,
@@ -11,17 +12,16 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useState } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import { useLogin } from "@/hooks/auth/useLogin";
-import { toApiError } from "@/api/client";
 
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation() as { state?: { from?: string } };
   const next = location.state?.from ?? "/";
 
-  const [email, setEmail] = useState("demo@fujishops.test");
-  const [password, setPassword] = useState("demo1234");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const login = useLogin();
 
   const submit = async (e: React.FormEvent) => {
@@ -38,14 +38,16 @@ export function LoginPage() {
   const apiError = login.error ? toApiError(login.error) : null;
 
   return (
-    <Container sx={{ py: { xs: 6, md: 10 }, maxWidth: 460 }}>
+    <Container sx={{ py: { xs: 6, md: 10 }, width: 500 }}>
       <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 } }}>
-        <Typography variant="h3" sx={{ fontSize: { xs: 26, md: 32 }, mb: 1 }}>
-          Welcome back
-        </Typography>
-        <Typography color="text.secondary" sx={{ mb: 3 }}>
-          Sign in to your fujiShops account.
-        </Typography>
+        <Stack alignItems={"center"} justifyContent={"center"}>
+          <Typography variant="h3" sx={{ fontSize: { xs: 26, md: 32 }, mb: 1 }}>
+            Sign In
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 3 }}>
+            Sign in to your fujiShops account.
+          </Typography>
+        </Stack>
 
         <Box component="form" onSubmit={submit}>
           <Stack spacing={2}>
@@ -73,7 +75,12 @@ export function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
             <Stack direction="row" justifyContent="flex-end">
-              <MuiLink component="button" type="button" underline="hover" sx={{ fontSize: 13 }}>
+              <MuiLink
+                component="button"
+                type="button"
+                underline="hover"
+                sx={{ fontSize: 13 }}
+              >
                 Forgot password?
               </MuiLink>
             </Stack>
@@ -96,14 +103,6 @@ export function LoginPage() {
             Create one
           </MuiLink>
         </Typography>
-
-        <Alert severity="info" sx={{ mt: 3 }} variant="outlined">
-          Pre-seeded demo accounts:
-          <br />
-          <strong>demo@fujishops.test</strong> / demo1234
-          <br />
-          <strong>admin@fujishops.test</strong> / admin1234
-        </Alert>
       </Paper>
     </Container>
   );
